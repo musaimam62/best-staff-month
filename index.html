@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Staff of the Month - AI Powered Recognition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-page">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="login-logo">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h1>Best Staff of the Month</h1>
+                <p>AI-Powered Employee Recognition</p>
+            </div>
+            
+            <div class="login-form">
+                <div class="role-switcher">
+                    <button class="role-btn active" data-role="superadmin">Superadmin</button>
+                    <button class="role-btn" data-role="deptadmin">Department Admin</button>
+                    <button class="role-btn" data-role="staff">Staff</button>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Username</label>
+                    <input type="text" id="loginUsername" placeholder="Enter username">
+                </div>
+                
+                <div class="form-group" id="deptSelectGroup" style="display: none;">
+                    <label><i class="fas fa-building"></i> Select Department</label>
+                    <select id="loginDeptSelect">
+                        <option value="">-- Select Department --</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter password">
+                </div>
+                
+                <button id="loginBtn" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                
+                <div class="login-info" id="loginInfo">
+                    <p><strong>Demo Credentials:</strong></p>
+                    <p>Superadmin: admin / admin123</p>
+                    <p>Dept Admin: dept / dept123</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App (Hidden until login) -->
+    <div id="mainApp" class="app-container" style="display: none;">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="brand">
+                        <h1>Best Staff of the Month</h1>
+                        <p>AI-Powered Employee Recognition</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <!-- Admin Controls (visible to admins) -->
+                    <div class="admin-controls" id="adminControls" style="display: none;">
+                        <button class="admin-btn" id="manageStaffBtn" title="Manage Staff">
+                            <i class="fas fa-users-cog"></i> Manage Staff
+                        </button>
+                    </div>
+                    <!-- User Info -->
+                    <div class="user-info" id="userInfo" style="display: none;">
+                        <span id="loggedInUser"></span>
+                        <button class="logout-btn" id="logoutBtn" title="Logout">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                    <!-- Deadline Countdown -->
+                    <div class="deadline-countdown" id="deadlineCountdown">
+                        <i class="fas fa-clock"></i>
+                        <span>Voting ends in: <strong id="countdownTimer">--:--:--</strong></span>
+                    </div>
+                    <!-- Points Display -->
+                    <div class="user-points" id="userPoints">
+                        <i class="fas fa-star"></i>
+                        <span>My Points: <strong id="pointsDisplay">0</strong></span>
+                    </div>
+                    <div class="ai-status">
+                        <span class="ai-indicator"></span>
+                        <span>AI Active</span>
+                    </div>
+                    <div class="current-month">
+                        <i class="fas fa-calendar"></i>
+                        <span id="currentMonth">March 2026</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="nominate">
+                <i class="fas fa-plus-circle"></i> Nominate
+            </button>
+            <button class="tab-btn" data-tab="candidates">
+                <i class="fas fa-users"></i> Candidates
+            </button>
+            <button class="tab-btn" data-tab="vote">
+                <i class="fas fa-vote-yea"></i> Vote
+            </button>
+            <button class="tab-btn" data-tab="winner">
+                <i class="fas fa-crown"></i> Winner
+            </button>
+            <button class="tab-btn" data-tab="history">
+                <i class="fas fa-history"></i> History
+            </button>
+            <button class="tab-btn" data-tab="leaderboard">
+                <i class="fas fa-chart-bar"></i> Leaderboard
+            </button>
+            <button class="tab-btn" data-tab="departments">
+                <i class="fas fa-building"></i> Departments
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Nominate Section -->
+            <section id="nominate" class="tab-content active">
+                <div class="section-header">
+                    <h2><i class="fas fa-user-plus"></i> Nominate a Staff Member</h2>
+                    <p>Use AI to help write a compelling nomination</p>
+                </div>
+                
+                <div class="nominate-form">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Select Staff Member</label>
+                        <div class="staff-select-wrapper">
+                            <select id="staffSelect">
+                                <option value="">-- Select Staff --</option>
+                                <option value="1">Sarah Johnson - Marketing</option>
+                                <option value="2">Michael Chen - Engineering</option>
+                                <option value="3">Emily Rodriguez - Sales</option>
+                                <option value="4">David Kim - Customer Support</option>
+                                <option value="5">Jessica Williams - HR</option>
+                                <option value="6">Robert Taylor - Finance</option>
+                                <option value="7">Amanda Foster - Operations</option>
+                                <option value="8">James Wilson - IT</option>
+                            </select>
+                            <label class="self-nominate-toggle">
+                                <input type="checkbox" id="selfNominate">
+                                <span><i class="fas fa-hand-paper"></i> Nominate Myself</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-star"></i> Achievement Category</label>
+                        <div class="category-options">
+                            <label class="category-option">
+                                <input type="radio" name="category" value="teamwork" checked>
+                                <span><i class="fas fa-users"></i> Teamwork</span>
+                            </label>
+                            <label class="category-option">
+                                <input type="radio" name="category" value="innovation">
+                                <span><i class="fas fa-lightbulb"></i> Innovation</span>
+                            </label>
+                            <label class="category-option">
+                                <input type="radio" name="category" value="leadership">
+                                <span><i class="fas fa-crown"></i> Leadership</span>
+                            </label>
+                            <label class="category-option">
+                                <input type="radio" name="category" value="dedication">
+                                <span><i class="fas fa-heart"></i> Dedication</span>
+                            </label>
+                            <label class="category-option">
+                                <input type="radio" name="category" value="excellence">
+                                <span><i class="fas fa-medal"></i> Excellence</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-comment-alt"></i> Why should this person win?</label>
+                        <textarea id="nominationReason" rows="4" placeholder="Describe the staff member's achievements..."></textarea>
+                        
+                        <!-- Quick Reason Selection -->
+                        <div class="quick-reasons">
+                            <p class="quick-reasons-label">Quick select reason:</p>
+                            <div class="reason-chips">
+                                <button class="reason-chip" data-reason="Exceptional performance and dedication to their role">
+                                    <i class="fas fa-star"></i> Exceptional Performance
+                                </button>
+                                <button class="reason-chip" data-reason="Outstanding teamwork and collaboration skills">
+                                    <i class="fas fa-users"></i> Teamwork
+                                </button>
+                                <button class="reason-chip" data-reason="Innovative ideas that improved workflow">
+                                    <i class="fas fa-lightbulb"></i> Innovation
+                                </button>
+                                <button class="reason-chip" data-reason="Consistently exceeded expectations">
+                                    <i class="fas fa-chart-line"></i> Exceeds Expectations
+                                </button>
+                                <button class="reason-chip" data-reason="Mentored and guided team members">
+                                    <i class="fas fa-graduation-cap"></i> Mentorship
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="ai-enhance-section">
+                            <button id="aiEnhanceBtn" class="ai-btn">
+                                <i class="fas fa-magic"></i> AI Enhance My Nomination
+                            </button>
+                            <div id="aiSuggestion" class="ai-suggestion" style="display: none;">
+                                <div class="ai-badge">
+                                    <i class="fas fa-robot"></i> AI Suggestion
+                                </div>
+                                <p id="aiSuggestionText"></p>
+                                <button id="useSuggestionBtn" class="use-suggestion-btn">
+                                    <i class="fas fa-check"></i> Use This Suggestion
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-link"></i> Supporting Evidence (Optional)</label>
+                        <input type="text" id="evidenceLink" placeholder="Link to project, report, or document">
+                    </div>
+
+                    <button id="submitNomination" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Submit Nomination
+                    </button>
+                </div>
+
+                <!-- AI Analysis Preview -->
+                <div class="ai-analysis-card">
+                    <div class="ai-analysis-header">
+                        <i class="fas fa-brain"></i>
+                        <h3>AI Nomination Analysis</h3>
+                    </div>
+                    <div class="ai-analysis-content">
+                        <div class="analysis-item">
+                            <span class="analysis-label">Impact Score</span>
+                            <div class="analysis-bar">
+                                <div class="analysis-fill" id="impactScore" style="width: 0%"></div>
+                            </div>
+                            <span class="analysis-value" id="impactValue">--</span>
+                        </div>
+                        <div class="analysis-item">
+                            <span class="analysis-label">Sentiment</span>
+                            <span class="analysis-value sentiment" id="sentimentValue">Waiting for input...</span>
+                        </div>
+                        <div class="analysis-item">
+                            <span class="analysis-label">Keywords</span>
+                            <div class="keywords" id="keywords">
+                                <span class="keyword">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Candidates Section -->
+            <section id="candidates" class="tab-content">
+                <div class="section-header">
+                    <h2><i class="fas fa-users"></i> This Month's Candidates</h2>
+                    <p>AI-ranked candidates based on nomination quality</p>
+                </div>
+
+                <div class="candidates-grid" id="candidatesGrid">
+                    <!-- Candidates will be dynamically inserted here -->
+                </div>
+
+                <!-- Reactions Section -->
+                <div class="reactions-section">
+                    <h3><i class="fas fa-heart"></i> Recent Reactions</h3>
+                    <div class="reactions-feed" id="reactionsFeed">
+                        <div class="reaction-item">
+                            <span class="reaction-emoji">👏</span>
+                            <div class="reaction-content">
+                                <strong>John D.</strong> nominated <strong>Sarah Johnson</strong>
+                                <p>"Amazing teamwork on the project!"</p>
+                            </div>
+                            <span class="reaction-time">2 min ago</span>
+                        </div>
+                        <div class="reaction-item">
+                            <span class="reaction-emoji">💪</span>
+                            <div class="reaction-content">
+                                <strong>Lisa M.</strong> voted for <strong>Michael Chen</strong>
+                                <p>"Deserves recognition for innovation!"</p>
+                            </div>
+                            <span class="reaction-time">5 min ago</span>
+                        </div>
+                        <div class="reaction-item">
+                            <span class="reaction-emoji">🎉</span>
+                            <div class="reaction-content">
+                                <strong>Tom R.</strong> celebrated <strong>Emily Rodriguez</strong>
+                                <p>"Congratulations on the win!"</p>
+                            </div>
+                            <span class="reaction-time">1 hour ago</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Insights -->
+                <div class="ai-insights">
+                    <div class="insight-card">
+                        <i class="fas fa-chart-line"></i>
+                        <div>
+                            <h4>AI Insight</h4>
+                            <p id="aiInsight">Analyzing nomination patterns...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Vote Section -->
+            <section id="vote" class="tab-content">
+                <div class="section-header">
+                    <h2><i class="fas fa-vote-yea"></i> Cast Your Vote</h2>
+                    <p>Vote for the staff member you think deserves to win</p>
+                </div>
+
+                <div class="voting-rules">
+                    <i class="fas fa-info-circle"></i>
+                    <p>Each vote is weighted by AI to ensure fairness. You have <strong id="votesRemaining">3</strong> votes remaining.</p>
+                </div>
+
+                <div class="voting-grid" id="votingGrid">
+                    <!-- Voting cards will be inserted here -->
+                </div>
+
+                <div class="ai-voting-analysis">
+                    <h3><i class="fas fa-robot"></i> AI Voting Assistant</h3>
+                    <p>Based on performance data, our AI recommends:</p>
+                    <div class="recommendation" id="aiRecommendation">
+                        <span class="recommendation-label">Top Pick</span>
+                        <span class="recommendation-name">Loading...</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Winner Section -->
+            <section id="winner" class="tab-content">
+                <div class="winner-section">
+                    <div class="winner-header">
+                        <h2><i class="fas fa-crown"></i> This Month's Winner</h2>
+                        <p>Congratulations to our outstanding team member!</p>
+                    </div>
+
+                    <div class="winner-card" id="winnerCard">
+                        <div class="winner-trophy">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="winner-image">
+                            <div class="avatar-placeholder">
+                                <i class="fas fa-user"></i>
+                            </div>
+                        </div>
+                        <h3 id="winnerName">TBD</h3>
+                        <p class="winner-department" id="winnerDepartment">--</p>
+                        <div class="winner-stats">
+                            <div class="stat">
+                                <span class="stat-value" id="voteCount">0</span>
+                                <span class="stat-label">Votes</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value" id="nominationCount">0</span>
+                                <span class="stat-label">Nominations</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value" id="aiScore">0%</span>
+                                <span class="stat-label">AI Score</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Generated Certificate -->
+                    <div class="certificate-section">
+                        <h3><i class="fas fa-certificate"></i> AI-Generated Certificate</h3>
+                        <div class="certificate" id="certificate">
+                            <div class="certificate-header">
+                                <div class="cert-logo">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <h2>Certificate of Excellence</h2>
+                            </div>
+                            <div class="certificate-body">
+                                <p class="presented-to">Presented to</p>
+                                <h1 id="certName">Staff Member</h1>
+                                <p class="achievement">For outstanding performance as</p>
+                                <p class="title" id="certTitle">Best Staff of the Month</p>
+                                <p class="month" id="certMonth">March 2026</p>
+                            </div>
+                            <div class="certificate-footer">
+                                <div class="signature">
+                                    <div class="sig-line"></div>
+                                    <p>HR Director</p>
+                                </div>
+                                <div class="ai-seal">
+                                    <i class="fas fa-robot"></i>
+                                    <span>AI Verified</span>
+                                </div>
+                                <div class="signature">
+                                    <div class="sig-line"></div>
+                                    <p>CEO</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="download-btn" onclick="downloadCertificate()">
+                            <i class="fas fa-download"></i> Download Certificate
+                        </button>
+                    </div>
+
+                    <!-- AI Celebration Message -->
+                    <div class="ai-celebration">
+                        <div class="ai-message">
+                            <i class="fas fa-robot"></i>
+                            <p id="aiCelebrationMessage">Loading AI-generated celebration message...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section id="history" class="tab-content">
+                <div class="section-header">
+                    <h2><i class="fas fa-history"></i> Hall of Fame</h2>
+                    <p>Past winners of the Best Staff of the Month</p>
+                </div>
+
+                <div class="history-filters">
+                    <select id="yearFilter">
+                        <option value="2026">2026</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                    </select>
+                </div>
+
+                <div class="history-grid" id="historyGrid">
+                    <!-- History items will be inserted here -->
+                </div>
+
+                <!-- AI Analytics -->
+                <div class="analytics-section">
+                    <h3><i class="fas fa-chart-pie"></i> AI Analytics</h3>
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <i class="fas fa-award"></i>
+                            <h4>Most Wins</h4>
+                            <p id="mostWins">Loading...</p>
+                        </div>
+                        <div class="analytics-card">
+                            <i class="fas fa-building"></i>
+                            <h4>Top Department</h4>
+                            <p id="topDepartment">Loading...</p>
+                        </div>
+                        <div class="analytics-card">
+                            <i class="fas fa-calendar-check"></i>
+                            <h4>Avg. Tenure</h4>
+                            <p id="avgTenure">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Leaderboard Section -->
+            <section id="leaderboard" class="tab-content">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-bar"></i> All-Time Leaderboard</h2>
+                    <p>Top performing staff members across all time</p>
+                </div>
+
+                <!-- Filter by Period -->
+                <div class="leaderboard-filters">
+                    <button class="filter-btn active" data-period="all">All Time</button>
+                    <button class="filter-btn" data-period="2026">2026</button>
+                    <button class="filter-btn" data-period="2025">2025</button>
+                    <button class="filter-btn" data-period="quarter">This Quarter</button>
+                </div>
+
+                <!-- Top 3 Podium -->
+                <div class="podium">
+                    <div class="podium-place second">
+                        <div class="podium-avatar" id="podium2">🥈</div>
+                        <div class="podium-name" id="podium2Name">--</div>
+                        <div class="podium-points" id="podium2Points">0 pts</div>
+                        <div class="podium-stand">2</div>
+                    </div>
+                    <div class="podium-place first">
+                        <div class="crown-icon">👑</div>
+                        <div class="podium-avatar" id="podium1">🥇</div>
+                        <div class="podium-name" id="podium1Name">--</div>
+                        <div class="podium-points" id="podium1Points">0 pts</div>
+                        <div class="podium-stand">1</div>
+                    </div>
+                    <div class="podium-place third">
+                        <div class="podium-avatar" id="podium3">🥉</div>
+                        <div class="podium-name" id="podium3Name">--</div>
+                        <div class="podium-points" id="podium3Points">0 pts</div>
+                        <div class="podium-stand">3</div>
+                    </div>
+                </div>
+
+                <!-- Full Leaderboard Table -->
+                <div class="leaderboard-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Staff Member</th>
+                                <th>Department</th>
+                                <th>Wins</th>
+                                <th>Nominations</th>
+                                <th>Total Points</th>
+                                <th>Badges</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardBody">
+                            <!-- Leaderboard items will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Badges Section -->
+                <div class="badges-section">
+                    <h3><i class="fas fa-medal"></i> Achievement Badges</h3>
+                    <div class="badges-grid" id="badgesGrid">
+                        <div class="badge" data-badge="first-win">
+                            <i class="fas fa-star"></i>
+                            <span>First Win</span>
+                        </div>
+                        <div class="badge" data-badge="three-wins">
+                            <i class="fas fa-trophy"></i>
+                            <span>3 Wins</span>
+                        </div>
+                        <div class="badge" data-badge="five-wins">
+                            <i class="fas fa-crown"></i>
+                            <span>5 Wins</span>
+                        </div>
+                        <div class="badge" data-badge="team-player">
+                            <i class="fas fa-users"></i>
+                            <span>Team Player</span>
+                        </div>
+                        <div class="badge" data-badge="innovator">
+                            <i class="fas fa-lightbulb"></i>
+                            <span>Innovator</span>
+                        </div>
+                        <div class="badge" data-badge="mentor">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Mentor</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Departments Section -->
+            <section id="departments" class="tab-content">
+                <div class="section-header">
+                    <h2><i class="fas fa-building"></i> Department Management</h2>
+                    <p>Manage departments and track their performance</p>
+                </div>
+
+                <!-- Add Department Form -->
+                <div class="add-department-form">
+                    <h3><i class="fas fa-plus-circle"></i> Add New Department</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-building"></i> Department Name</label>
+                            <input type="text" id="newDeptName" placeholder="e.g., Research & Development">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-tag"></i> Department Code</label>
+                            <input type="text" id="newDeptCode" placeholder="e.g., R&D">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-user-tie"></i> Head of Department</label>
+                            <input type="text" id="newDeptHead" placeholder="Manager name">
+                        </div>
+                        <button id="addDeptBtn" class="add-btn">
+                            <i class="fas fa-plus"></i> Add Department
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Departments Grid -->
+                <div class="departments-grid" id="departmentsGrid">
+                    <!-- Departments will be dynamically inserted here -->
+                </div>
+
+                <!-- Staff Management (For Admins) -->
+                <div class="staff-management-section" id="staffManagementSection" style="display: none;">
+                    <h3><i class="fas fa-users-cog"></i> Staff Management</h3>
+                    
+                    <div class="add-staff-form">
+                        <h4>Add New Staff Member</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-user"></i> Full Name</label>
+                                <input type="text" id="newStaffName" placeholder="Staff full name">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-building"></i> Department</label>
+                                <select id="newStaffDept">
+                                    <option value="">-- Select Department --</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-envelope"></i> Email</label>
+                                <input type="email" id="newStaffEmail" placeholder="staff@company.com">
+                            </div>
+                            <button id="addStaffBtn" class="add-btn">
+                                <i class="fas fa-user-plus"></i> Add Staff
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Staff List -->
+                    <div class="staff-list">
+                        <h4>All Staff Members</h4>
+                        <table class="staff-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Email</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="staffTableBody">
+                                <!-- Staff rows will be inserted here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Superadmin: Department Admin Management -->
+                <div class="dept-admin-section" id="deptAdminSection" style="display: none;">
+                    <h3><i class="fas fa-user-shield"></i> Department Admin Management</h3>
+                    
+                    <div class="add-dept-admin-form">
+                        <h4>Create Department Admin</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-user"></i> Username</label>
+                                <input type="text" id="newDeptAdminUsername" placeholder="Admin username">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-building"></i> Department</label>
+                                <select id="newDeptAdminDept">
+                                    <option value="">-- Select Department --</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-lock"></i> Password</label>
+                                <input type="password" id="newDeptAdminPassword" placeholder="Set password">
+                            </div>
+                            <button id="createDeptAdminBtn" class="add-btn">
+                                <i class="fas fa-user-plus"></i> Create Admin
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dept Admins List -->
+                    <div class="dept-admins-list">
+                        <h4>Department Admins</h4>
+                        <table class="staff-table">
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Department</th>
+                                    <th>Created</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="deptAdminsTableBody">
+                                <!-- Admin rows will be inserted here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Department Stats Summary -->
+                <div class="dept-stats-summary">
+                    <div class="dept-stat-card">
+                        <i class="fas fa-building"></i>
+                        <div class="dept-stat-info">
+                            <span class="dept-stat-value" id="totalDepts">8</span>
+                            <span class="dept-stat-label">Total Departments</span>
+                        </div>
+                    </div>
+                    <div class="dept-stat-card">
+                        <i class="fas fa-users"></i>
+                        <div class="dept-stat-info">
+                            <span class="dept-stat-value" id="totalStaff">8</span>
+                            <span class="dept-stat-label">Total Staff</span>
+                        </div>
+                    </div>
+                    <div class="dept-stat-card">
+                        <i class="fas fa-trophy"></i>
+                        <div class="dept-stat-info">
+                            <span class="dept-stat-value" id="deptWins">15</span>
+                            <span class="dept-stat-label">Total Wins</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Toast Notifications -->
+        <div id="toastContainer" class="toast-container"></div>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <script src="app.js"></script>
+</body>
+</html>
